@@ -3,96 +3,118 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Celestials Map</title>
-  <!-- 1. Load a valid version of the vis-network graph library -->
-  <!-- 1. Load a valid version of the vis-network graph library -->
-  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vis-network@9.1.9/standalone/umd/vis-network.min.js"></script>
+  <title>Celestial Realm Map — AD: Legendary</title>
+  <script type="text/javascript" src="https://unpkg.com"></script>
   <style>
     body {
       margin: 0;
-      padding: 20px;
+      padding: 0;
       background-color: #010409;
       color: #e6edf3;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      min-height: 100vh;
-      box-sizing: border-box;
-      text-align: center;
-    }
-    h1 {
-      margin-bottom: 8px;
-    }
-    p {
-      max-width: 600px;
-      margin-top: 0;
-      margin-bottom: 24px;
-      color: #8b949e;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      overflow: hidden;
     }
     #site-map {
-      width: 100%;
-      max-width: 600px;
-      height: 420px;
+      width: 100vw;
+      height: 100vh;
+    }
+    #info-panel {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      width: 330px;
+      background-color: rgba(13, 17, 23, 0.9);
       border: 1px solid #30363d;
       border-radius: 8px;
-      background-color: #0d1117;
-      cursor: grab;
+      padding: 16px 20px;
+      backdrop-filter: blur(6px);
+      z-index: 10;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
     }
-    #site-map:active {
-      cursor: grabbing;
+    #info-panel h1 { margin: 0 0 6px 0; font-size: 18px; color: #ffffff; }
+    #info-panel p { margin: 0; font-size: 13.5px; line-height: 1.5; color: #8b949e; }
+    #celestial-details {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid #21262d;
+      display: none;
     }
+    #celestial-details h2 { margin: 0 0 6px 0; font-size: 16px; color: #58a6ff; }
+    .meta-row { font-size: 13px; margin-bottom: 4px; color: #c9d1d9; }
+    .meta-label { color: #8b949e; font-weight: 600; }
   </style>
 </head>
 <body>
-
-  <h1>What are celestials?</h1>
-  <p>They are beings that represent a type of currency or object. Some may even have attributes like Effarig, who sells Cursed Glyphs.</p>
-
-  <!-- 2. Create the dark box for your map -->
+  <div id="info-panel">
+    <h1>Celestial Realm Map</h1>
+    <p>The Celestials of <strong>Antimatter Dimensions: Legendary</strong> (Main 7) and the Non-Legendary realm entities. Click any Celestial square to view its Reality and place.</p>
+    <div id="celestial-details">
+      <h2 id="detail-name"></h2>
+      <div class="meta-row"><span class="meta-label">Reality:</span> <span id="detail-reality"></span></div>
+      <div class="meta-row"><span class="meta-label">Place:</span> <span id="detail-place"></span></div>
+      <p id="detail-desc" style="margin-top: 8px;"></p>
+    </div>
+  </div>
   <div id="site-map"></div>
-
-  <!-- 3. Define your nodes and connections (edges) -->
   <script type="text/javascript">
+    function makeSquareNode(bgColor, symbolSvg) {
+      const svg = `<svg xmlns="http://w3.org" width="48" height="48" viewBox="0 0 48 48"><rect width="48" height="48" fill="${bgColor}" />${symbolSvg}</svg>`;
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    }
+
+    const coreSymbol   = `<polygon points="24,10 28,20 38,24 28,28 24,38 20,28 10,24 20,20" fill="#010409" />`;
+    const squareSymbol = `<rect x="15" y="15" width="18" height="18" fill="#010409" />`;
+    const atomicSymbol = `<g stroke="#e6edf3" stroke-width="2.5" stroke-linecap="round"><line x1="15" y1="15" x2="33" y2="33" /><line x1="33" y1="15" x2="15" y2="33" /></g><circle cx="24" cy="14" r="2.2" fill="#e6edf3" /><circle cx="24" cy="34" r="2.2" fill="#e6edf3" /><circle cx="14" cy="24" r="2.2" fill="#e6edf3" /><circle cx="34" cy="24" r="2.2" fill="#e6edf3" />`;
+    const heptSymbol   = `<polygon points="24,12 34.4,18 34.4,30 24,36 13.6,30 13.6,18" fill="none" stroke="#ffffff" stroke-width="2.5" />`;
+
+    const teresaSymbol   = `<path d="M24,11 L24,23 M17,17 L24,23 L31,17 M24,23 L19,31 L29,31 L24,38" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />`;
+    const effarigSymbol  = `<circle cx="24" cy="20" r="8" fill="none" stroke="#010409" stroke-width="2.8" /><line x1="24" y1="28" x2="24" y2="38" stroke="#010409" stroke-width="2.8" stroke-linecap="round" />`;
+    const namelessSymbol = `<rect x="14" y="19" width="12" height="10" rx="5" fill="none" stroke="#010409" stroke-width="2.6" /><rect x="22" y="19" width="12" height="10" rx="5" fill="none" stroke="#010409" stroke-width="2.6" />`;
+    const vSymbol        = `<polygon points="24,11 35,17.5 35,30.5 24,37 13,30.5 13,17.5" fill="none" stroke="#010409" stroke-width="2.6" /><polygon points="24,16 30.5,19.8 30.5,28.2 24,32 17.5,28.2 17.5,19.8" fill="none" stroke="#010409" stroke-width="1.6" />`;
+    const raSymbol       = `<circle cx="24" cy="24" r="6.5" fill="none" stroke="#010409" stroke-width="2.5" /><g stroke="#010409" stroke-width="2.2" stroke-linecap="round"><line x1="24" y1="10" x2="24" y2="14" /><line x1="24" y1="34" x2="24" y2="38" /><line x1="10" y1="24" x2="14" y2="24" /><line x1="34" y1="24" x2="38" y2="24" /><line x1="14.1" y1="14.1" x2="16.9" y2="16.9" /><line x1="31.1" y1="31.1" x2="33.9" y2="33.9" /><line x1="33.9" y1="14.1" x2="31.1" y2="16.9" /><line x1="16.9" y1="31.1" x2="14.1" y2="33.9" /></g>`;
+    const laitelaSymbol  = `<g stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"><polyline points="17,12 29,24 17,36" /><polyline points="31,12 19,24 31,36" /></g>`;
+    const pelleSymbol    = `<circle cx="24" cy="30" r="6" fill="none" stroke="#ffffff" stroke-width="2.5" /><circle cx="24" cy="30" r="1.5" fill="#ffffff" /><g stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"><line x1="24" y1="11" x2="24" y2="24" /><line x1="15" y1="12" x2="15" y2="23" /><line x1="33" y1="12" x2="33" y2="23" /><line x1="15" y1="17.5" x2="33" y2="17.5" /></g>`;
     const nodes = new vis.DataSet([
-      { id: 0, label: "\u2726\nCelestial Core", color: "#ffffff", x: 0, y: 0 },
-      { id: 1, label: "\u25A0\nSquare",         color: "#00ffff", x: 0, y: -120 },
-      { id: 2, label: "\u203B\nAtomic",         color: "#3a0059", x: -130, y: 95 },
-      { id: 3, label: "\u2B21\nHept.",          color: "#808080", x: 130, y: 95 }
+      { id: 0, label: "Celestial Core", reality: "Celestial Core", place: "Center of the Celestial Realm", description: "The central anchor of the Celestial Realm.", image: makeSquareNode("#ffffff", coreSymbol), x: 60, y: 0 },
+      { id: 1, label: "Square", reality: "Atomic/Square's Lab", place: "Atomic/Square's Lab", description: "A scientist residing in Atomic/Square's Lab. I could've sworn he'd researched on the 'Inner [REDACTED]'.", image: makeSquareNode("#00ffff", squareSymbol), x: -70, y: -80 },
+      { id: 2, label: "Atomic", reality: "Atomic/Square's Lab", place: "Atomic/Square's Lab", description: "A scientist Conducting experiments in Atomic/Square's Lab.", image: makeSquareNode("#3a0059", atomicSymbol), x: -140, y: 40 },
+      { id: 3, label: "Hept.", reality: "Hept's Console", place: "Hept's Console (Hypothetically U4)", description: "A coder operating Hept's Console.", image: makeSquareNode("#808080", heptSymbol), x: -60, y: 130 },
+      { id: 4, label: "Teresa", reality: "Teresa's Metropolis", place: "Perk Shop", description: "A perkkeeper selling perks for Celestialites", image: makeSquareNode("#5151ec", teresaSymbol), x: 150, y: -150 },
+      { id: 5, label: "Effarig", reality: "Effarig's Cursed Glyph Chamber", place: "Relic Shop", description: "A glyphkeeper selling Cursed Glyphs, mostly for Square to experiment", image: makeSquareNode("#d13737", effarigSymbol), x: 260, y: -90 },
+      { id: 6, label: "The Nameless Ones", reality: "The Nameless Ones' Chain factory", place: "Temporal Vault", description: "A timekeeper making the anchors of time.", image: makeSquareNode("#f1aa7f", namelessSymbol), x: 310, y: 10 },
+      { id: 7, label: "V", reality: "V's Platformer", place: "V's Studio", description: "Square's favorite dev!", image: makeSquareNode("#ead584", vSymbol), x: 280, y: 120 },
+      { id: 8, label: "Ra", reality: "Ra's Library", place: "Ra's Library", description: "Keeps memories in a library", image: makeSquareNode("#9575cd", raSymbol), x: 180, y: 190 },
+      { id: 9, label: "Lai'tela", reality: "Lai'tela's Singularity", place: "Dimensional Continuum", description: "Team leader of the Celestials", image: makeSquareNode("#4b4b4b", laitelaSymbol), x: 60, y: 220 },
+      { id: 10, label: "Pelle", reality: "Pelle's Doomed Reality", place: "Rift of Antimatter", description: "He used to be evil, but now stores antimatter like a chill guy.", image: makeSquareNode("#dc143c", pelleSymbol), x: 410, y: 190 }
     ]);
 
-    // Lines connecting the Celestial Core to the three nodes
     const edges = new vis.DataSet([
-      { from: 0, to: 1 },
-      { from: 0, to: 2 },
-      { from: 0, to: 3 }
+      { from: 0, to: 1 }, { from: 0, to: 2 }, { from: 0, to: 3 }, { from: 1, to: 2 },
+      { from: 0, to: 4 }, { from: 4, to: 5 }, { from: 5, to: 6 }, { from: 6, to: 7 },
+      { from: 7, to: 8 }, { from: 8, to: 9 }, { from: 9, to: 10 }
     ]);
 
     const container = document.getElementById("site-map");
-    const data = { nodes: nodes, edges: edges };
-    const options = {
-      nodes: {
-        shape: "box",
-        shapeProperties: { borderRadius: 0 },
-        margin: 14,
-        widthConstraint: { minimum: 75 },
-        fixed: true,
-        font: { color: "#e6edf3", size: 16 }
-      },
-      edges: {
-        color: "#484f58",
-        width: 2
-      },
+    const network = new vis.Network(container, { nodes, edges }, {
+      nodes: { shape: "image", size: 22, fixed: true, font: { color: "#e6edf3", size: 13, vadjust: 4 } },
+      edges: { color: "#484f58", width: 2 },
       physics: false,
-      interaction: {
-        dragView: true,
-        zoomView: true
+      interaction: { dragView: true, zoomView: true }
+    });
+
+    const detailsBox = document.getElementById("celestial-details");
+    network.on("click", function (params) {
+      if (params.nodes.length > 0) {
+        const c = nodes.get(params.nodes[0]);
+        document.getElementById("detail-name").textContent = c.label;
+        document.getElementById("detail-reality").textContent = c.reality;
+        document.getElementById("detail-place").textContent = c.place;
+        document.getElementById("detail-desc").textContent = c.description;
+        detailsBox.style.display = "block";
+      } else {
+        detailsBox.style.display = "none";
       }
-    };
-
-    const network = new vis.Network(container, data, options);
+    });
   </script>
-
 </body>
 </html>
