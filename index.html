@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Celestials Map</title>
+  <h1>What are celestials?</h1>
+  <p>They are beings that represent a type of currency or object. Some may even have attributes like Effarig, who sells Cursed Glyphs.</p>
+  <!-- 1. Load the vis-network graph library -->
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vis-network@10.1.7/standalone/umd/vis-network.min.js"></script>
+  <style>
+    body {
+      margin: 0;
+      padding: 20px;
+      background-color: #010409;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      box-sizing: border-box;
+    }
+    #site-map {
+      width: 100%;
+      max-width: 600px;
+      height: 420px;
+      border: 1px solid #30363d;
+      border-radius: 8px;
+      background-color: #0d1117;
+      cursor: grab;
+    }
+    #site-map:active {
+      cursor: grabbing;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 2. Create the dark box for your map -->
+  <div id="site-map"></div>
+
+  <!-- 3. Define your nodes and connections (edges) -->
+  <script type="text/javascript">
+    const nodes = new vis.DataSet([
+      { id: 0, label: "\u2726\nCelestial Core", color: "#f0883e", x: 0, y: 0 },
+      { id: 1, label: "\u25A0\nSquare",         color: "#58a6ff", x: 0, y: -120 },
+      { id: 2, label: "\u203B\nAtomic",         color: "#3fb950", x: -130, y: 95 },
+      { id: 3, label: "\u2B21\nHept.",          color: "#03ecfc", x: 130, y: 95 }
+    ]);
+
+    // Lines connecting the Celestial Core to the three nodes
+    const edges = new vis.DataSet([
+      { from: 0, to: 1 },
+      { from: 0, to: 2 },
+      { from: 0, to: 3 }
+    ]);
+
+    const container = document.getElementById("site-map");
+    const data = { nodes: nodes, edges: edges };
+    const options = {
+      nodes: {
+        shape: "box",
+        shapeProperties: { borderRadius: 0 }, // Sharp square corners
+        margin: 14,
+        widthConstraint: { minimum: 75 },
+        fixed: true, // Locks nodes in place
+        font: { color: "#e6edf3", size: 16 }
+      },
+      edges: {
+        color: "#484f58",
+        width: 2
+      },
+      physics: false,
+      interaction: {
+        dragView: true, // Click and drag to pan the map
+        zoomView: true  // Scroll or pinch to zoom
+      }
+    };
+
+    const network = new vis.Network(container, data, options);
+  </script>
+
+</body>
+</html>
