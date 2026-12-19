@@ -4,20 +4,31 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Celestials Map</title>
-  <h1>What are celestials?</h1>
-  <p>They are beings that represent a type of currency or object. Some may even have attributes like Effarig, who sells Cursed Glyphs.</p>
-  <!-- 1. Load the vis-network graph library -->
-  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vis-network@10.1.7/standalone/umd/vis-network.min.js"></script>
+  <!-- 1. Load a valid version of the vis-network graph library -->
+  <script type="text/javascript" src="https://unpkg.com"></script>
   <style>
     body {
       margin: 0;
       padding: 20px;
       background-color: #010409;
+      color: #e6edf3;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
       display: flex;
-      justify-content: center;
+      flex-direction: column;
       align-items: center;
+      justify-content: center;
       min-height: 100vh;
       box-sizing: border-box;
+      text-align: center;
+    }
+    h1 {
+      margin-bottom: 8px;
+    }
+    p {
+      max-width: 600px;
+      margin-top: 0;
+      margin-bottom: 24px;
+      color: #8b949e;
     }
     #site-map {
       width: 100%;
@@ -34,6 +45,9 @@
   </style>
 </head>
 <body>
+
+  <h1>What are celestials?</h1>
+  <p>They are beings that represent a type of currency or object. Some may even have attributes like Effarig, who sells Cursed Glyphs.</p>
 
   <!-- 2. Create the dark box for your map -->
   <div id="site-map"></div>
@@ -59,10 +73,10 @@
     const options = {
       nodes: {
         shape: "box",
-        shapeProperties: { borderRadius: 0 }, // Sharp square corners
+        shapeProperties: { borderRadius: 0 },
         margin: 14,
         widthConstraint: { minimum: 75 },
-        fixed: true, // Locks nodes in place
+        fixed: true,
         font: { color: "#e6edf3", size: 16 }
       },
       edges: {
@@ -71,8 +85,8 @@
       },
       physics: false,
       interaction: {
-        dragView: true, // Click and drag to pan the map
-        zoomView: true  // Scroll or pinch to zoom
+        dragView: true,
+        zoomView: true
       }
     };
 
