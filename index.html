@@ -82,34 +82,35 @@ function makeSquareNode(bgColor, symbolSvg) {
 
   const nodes = new vis.DataSet([
     { id: 0, label: "Celestial Core", reality: "Celestial Core", place: "Center of the Celestial Realm", description: "The central anchor linking the Main 7 Antimatter Dimensions Celestials and the Non-AD Realm.", image: makeSquareNode("#ffffff", coreSymbol), x: -50, y: 0, size: 26 },
-    { id: 1, label: "Square", reality: "Atomic/Square's Lab", place: "Atomic/Square's Lab", description: "A scientist residing in Atomic/Square's Lab. I could've sworn he'd researched on the 'Inner [REDACTED]'.", image: makeSquareNode("#00ffff", squareSymbol), x: -220, y: -115, size: 24 },
+    { id: 1, label: "Square", reality: "Atomic/Square's Lab", place: "Atomic/Square's Lab", description: "A scientist residing in Atomic/Square's Lab. I could've sworn he'd researched the Inner [REDACTED].", image: makeSquareNode("#00ffff", squareSymbol), x: -220, y: -115, size: 24 },
+    { id: 11, label: "Square/Atomic's Lab", reality: "Atomic/Square's Lab", place: "Atomic/Square's Lab", description: "Provides a Celestial Tracker and some other features.", image: makeSquareNode("#008888", subDot), x: -220, y: -100, size: 12 },
     { id: 2, label: "Atomic", reality: "Atomic/Square's Lab", place: "Atomic/Square's Lab", description: "A scientist conducting experiments in Atomic/Square's Lab.", image: makeSquareNode("#3a0059", atomicSymbol), x: -290, y: 10, size: 24 },
     { id: 3, label: "Hept.", reality: "Hept's Console", place: "Hept's Console (Hypothetically U4)", description: "A coder operating Hept's Console.", image: makeSquareNode("#808080", heptSymbol), x: -210, y: 135, size: 24 },
 
-    { id: 4, label: "Teresa", reality: "Teresa's Metropolis", place: "Celestial of Reality", description: "First Celestial unlocked after buying all Reality Upgrades. Pour Reality Machines to unlock Teresa's Reality and the Perk Shop.", image: makeSquareNode("#5151ec", teresaSymbol), x: 115, y: -165, size: 24 },
+    { id: 4, label: "Teresa", reality: "Teresa's Metropolis", place: "Celestial of Reality", description: "A perkkeeper. Ra's bestie too. First Celestial unlocked after buying all Reality Upgrades. Pour Reality Machines to unlock Teresa's Reality and the Perk Shop.", image: makeSquareNode("#5151ec", teresaSymbol), x: 115, y: -165, size: 24 },
     { id: 41, label: "Perk Shop", reality: "Teresa's Metropolis", place: "Teresa Sub-node", description: "Spend Perk Points on Celestial-tier perk upgrades.", image: makeSquareNode("#23237a", subDot), x: 60, y: -250, size: 12 },
     { id: 42, label: "Teresa's Reality", reality: "Teresa's Metropolis", place: "Teresa Sub-node", description: "Complete a Reality with heavy RM and glyph nerfs to unlock Glyph Sacrifice.", image: makeSquareNode("#23237a", subDot), x: 185, y: -245, size: 12 },
 
-    { id: 5, label: "Effarig", reality: "Effarig's Cursed Glyph Chamber", place: "Celestial of Ancient Relics", description: "Unlocked at 1e24 RM poured into Teresa. Features a 3-layer Reality (Infinity, Eternity, Reality) and the Relic Shop.", image: makeSquareNode("#d13737", effarigSymbol), x: 300, y: -155, size: 24 },
+    { id: 5, label: "Effarig", reality: "Effarig's Cursed Glyph Chamber", place: "Celestial of Ancient Relics", description: "A glyphkeeper who sells cursed glyphs. Unlocked at 1e24 RM poured into Teresa. Features a 3-layer Reality (Infinity, Eternity, Reality) and the Relic Shop.", image: makeSquareNode("#d13737", effarigSymbol), x: 300, y: -155, size: 24 },
     { id: 51, label: "Relic Shop", reality: "Effarig's Chamber", place: "Effarig Sub-node", description: "Spend Relic Shards to unlock Effarig Glyphs and glyph improvements.", image: makeSquareNode("#6b1b1b", subDot), x: 385, y: -230, size: 12 },
     { id: 52, label: "Effarig's Reality", reality: "Effarig's Chamber", place: "Effarig Sub-node", description: "Three-stage challenge spanning Infinity, Eternity, and Reality.", image: makeSquareNode("#6b1b1b", subDot), x: 430, y: -140, size: 12 },
 
-    { id: 6, label: "The Nameless Ones", reality: "The Nameless Ones' Chain Factory", place: "Celestial of Time", description: "Unlocked after completing Effarig's Eternity. Stores real and game time to discharge Black Holes.", image: makeSquareNode("#f1aa7f", namelessSymbol), x: 350, y: -15, size: 24 },
+    { id: 6, label: "The Nameless Ones", reality: "The Nameless Ones' Chain Factory", place: "Celestial of Time", description: "Makes anchors of time. Unlocked after completing Effarig's Eternity. Stores real and game time to discharge Black Holes.", image: makeSquareNode("#f1aa7f", namelessSymbol), x: 350, y: -15, size: 24 },
     { id: 61, label: "Temporal Vault", reality: "Chain Factory", place: "Nameless Sub-node", description: "Store game time and real time to unleash massive time skips.", image: makeSquareNode("#7a4d32", subDot), x: 470, y: -15, size: 12 },
 
-    { id: 7, label: "V", reality: "V's Platformer", place: "Celestial of Achievements", description: "Unlocked via Achievement 151. Features V-Achievements and Space Theorems.", image: makeSquareNode("#ead584", vSymbol), x: 185, y: 15, size: 24 },
+    { id: 7, label: "V", reality: "V's Platformer", place: "Celestial of Achievements", description: "Square's Favorite Dev! Unlocked via Achievement 151. Features V-Achievements and Space Theorems.", image: makeSquareNode("#ead584", vSymbol), x: 185, y: 15, size: 24 },
     { id: 71, label: "V-Achievements", reality: "V's Studio", place: "V Sub-node", description: "Complete 36 V-Achievements inside V's Reality to unlock Ra.", image: makeSquareNode("#73652f", subDot), x: 145, y: -65, size: 12 },
 
-    { id: 8, label: "Ra", reality: "Ra's Library", place: "Celestial of the Forgotten", description: "Unlocked at 36 V-Achievements. Restores memories of Teresa, Effarig, The Nameless Ones, and V.", image: makeSquareNode("#9575cd", raSymbol), x: 265, y: 150, size: 24 },
+    { id: 8, label: "Ra", reality: "Ra's Library", place: "Celestial of the Forgotten", description: "Contains memories in a library. Unlocked at 36 V-Achievements. Restores memories of Teresa, Effarig, The Nameless Ones, and V.", image: makeSquareNode("#9575cd", raSymbol), x: 265, y: 150, size: 24 },
     { id: 81, label: "Teresa Memory", reality: "Ra's Library", place: "Ra Sub-node", description: "Recollects Teresa's past to unlock Glyph Alchemy.", image: makeSquareNode("#453266", subDot), x: 355, y: 95, size: 11 },
     { id: 82, label: "Effarig Memory", reality: "Ra's Library", place: "Ra Sub-node", description: "Recollects Effarig's past to boost Relic Shard and Glyph power.", image: makeSquareNode("#453266", subDot), x: 380, y: 140, size: 11 },
     { id: 83, label: "Nameless Memory", reality: "Ra's Library", place: "Ra Sub-node", description: "Recollects The Nameless Ones' past to empower Black Holes.", image: makeSquareNode("#453266", subDot), x: 380, y: 185, size: 11 },
     { id: 84, label: "V Memory", reality: "Ra's Library", place: "Ra Sub-node", description: "Recollects V's past to unlock Hard V-Achievements and Imaginary Machines.", image: makeSquareNode("#453266", subDot), x: 345, y: 220, size: 11 },
 
-    { id: 9, label: "Lai'tela", reality: "Lai'tela's Singularity", place: "Celestial of Dimensions", description: "Unlocked at 1e1000 RM and 1e9 iM. Introduces Continuum, Dark Matter Dimensions, and Singularities.", image: makeSquareNode("#4b4b4b", laitelaSymbol), x: 105, y: 190, size: 24 },
+    { id: 9, label: "Lai'tela", reality: "Lai'tela's Singularity", place: "Celestial of Dimensions", description: "The leader of the celestials. Unlocked at 1e1000 RM and 1e9 iM. Introduces Continuum, Dark Matter Dimensions, and Singularities.", image: makeSquareNode("#4b4b4b", laitelaSymbol), x: 105, y: 190, size: 24 },
     { id: 91, label: "Continuum & Singularity", reality: "Dimensional Continuum", place: "Lai'tela Sub-node", description: "Condense Dark Energy into Singularities and destabilize Lai'tela's Reality.", image: makeSquareNode("#262626", subDot), x: 20, y: 265, size: 12 },
 
-    { id: 10, label: "Pelle", reality: "Pelle's Doomed Reality", place: "Celestial of Antimatter", description: "Unlocked at 1.6e15 iM. Dooms your Reality and opens the 5 Rifts leading to the END.", image: makeSquareNode("#dc143c", pelleSymbol), x: 365, y: 315, size: 25 },
+    { id: 10, label: "Pelle", reality: "Pelle's Doomed Reality", place: "Celestial of Antimatter", description: "Takes care of antimatter. Unlocked at 1.6e15 iM. Dooms your Reality and opens the 5 Rifts leading to the END.", image: makeSquareNode("#dc143c", pelleSymbol), x: 365, y: 315, size: 25 },
     { id: 101, label: "Vacuum Rift", reality: "Doomed Reality", place: "Pelle Rift 1", description: "Fills with Antimatter to unlock IP multiplier upgrades.", image: makeSquareNode("#6e0a1e", subDot), x: 465, y: 270, size: 11 },
     { id: 102, label: "Decay Rift", reality: "Doomed Reality", place: "Pelle Rift 2", description: "Fills with Infinity Points to boost Replicanti speed.", image: makeSquareNode("#6e0a1e", subDot), x: 485, y: 315, size: 11 },
     { id: 103, label: "Chaos Rift", reality: "Doomed Reality", place: "Pelle Rift 3", description: "Fills with Replicanti to unlock Eternity Milestones.", image: makeSquareNode("#6e0a1e", subDot), x: 470, y: 360, size: 11 },
@@ -122,6 +123,8 @@ function makeSquareNode(bgColor, symbolSvg) {
     { from: 0, to: 2, color: "#a371f7", width: 2 },
     { from: 0, to: 3, color: "#8b949e", width: 2 },
     { from: 1, to: 2, color: "#58a6ff", dashes: true },
+    { from  1, to: 11, colour: "#00ffff", width: 1.5 },
+    { from  2, to: 11, colour: "#3a0059", width: 1.5 },
     { from: 0, to: 4, color: "#5151ec", width: 2 },
     { from: 4, to: 41, color: "#5151ec", width: 1.5 },
     { from: 4, to: 42, color: "#5151ec", width: 1.5 },
