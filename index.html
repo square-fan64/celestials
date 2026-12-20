@@ -83,7 +83,7 @@ function makeSquareNode(bgColor, symbolSvg) {
   const nodes = new vis.DataSet([
     { id: 0, label: "Celestial Core", reality: "Celestial Core", place: "Center of the Celestial Realm", description: "The central anchor linking the Main 7 Antimatter Dimensions Celestials and the Non-AD Realm.", image: makeSquareNode("#ffffff", coreSymbol), x: -50, y: 0, size: 26 },
     { id: 1, label: "Square", reality: "Atomic/Square's Lab", place: "Atomic/Square's Lab", description: "A scientist residing in Atomic/Square's Lab. I could've sworn he'd researched the Inner [REDACTED].", image: makeSquareNode("#00ffff", squareSymbol), x: -220, y: -115, size: 24 },
-    { id: 11, label: "Square/Atomic's Lab", reality: "Atomic/Square's Lab", place: "Atomic/Square's Lab", description: "Provides a Celestial Tracker and some other features.", image: makeSquareNode("#008888", subDot), x: -220, y: -100, size: 12 },
+    { id: 11, label: "Square/Atomic's Lab", reality: "Atomic/Square's Lab", place: "Atomic/Square's Lab", description: "Provides a Celestial Tracker and some other features.", image: makeSquareNode("#008888", subDot), x: -330, y: -85, size: 12 },
     { id: 2, label: "Atomic", reality: "Atomic/Square's Lab", place: "Atomic/Square's Lab", description: "A scientist conducting experiments in Atomic/Square's Lab.", image: makeSquareNode("#3a0059", atomicSymbol), x: -290, y: 10, size: 24 },
     { id: 3, label: "Hept.", reality: "Hept's Console", place: "Hept's Console (Hypothetically U4)", description: "A coder operating Hept's Console.", image: makeSquareNode("#808080", heptSymbol), x: -210, y: 135, size: 24 },
 
@@ -123,8 +123,8 @@ function makeSquareNode(bgColor, symbolSvg) {
     { from: 0, to: 2, color: "#a371f7", width: 2 },
     { from: 0, to: 3, color: "#8b949e", width: 2 },
     { from: 1, to: 2, color: "#58a6ff", dashes: true },
-    { from  1, to: 11, colour: "#00ffff", width: 1.5 },
-    { from  2, to: 11, colour: "#3a0059", width: 1.5 },
+    { from:  1, to: 11, colour: "#00ffff", width: 1.5 },
+    { from:  2, to: 11, colour: "#3a0059", width: 1.5 },
     { from: 0, to: 4, color: "#5151ec", width: 2 },
     { from: 4, to: 41, color: "#5151ec", width: 1.5 },
     { from: 4, to: 42, color: "#5151ec", width: 1.5 },
